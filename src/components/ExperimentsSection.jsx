@@ -150,7 +150,7 @@ function AcidBaseExperiment({ onComplete, isCompleted }) {
             <h4 className="text-sm font-bold text-slate-900">Guided Procedure</h4>
 
             <div className={`rounded-xl border p-3.5 transition ${step >= 1 ? 'border-emerald-200 bg-emerald-50/60' : 'border-blue-200 bg-blue-50/40'}`}>
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-xs font-bold text-slate-900">Step 1: Pour Sodium Hydroxide (NaOH)</p>
                   <p className="mt-0.5 text-xs text-slate-600">Measure 25 mL of strong alkali into the conical flask.</p>
@@ -159,7 +159,7 @@ function AcidBaseExperiment({ onComplete, isCompleted }) {
                   type="button"
                   onClick={handleAddNaOH}
                   disabled={step >= 1}
-                  className="shrink-0 cursor-pointer rounded-lg bg-blue-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-blue-700 disabled:bg-emerald-600"
+                  className="min-h-[40px] w-full shrink-0 cursor-pointer rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-blue-700 disabled:bg-emerald-600 sm:w-auto"
                 >
                   {step >= 1 ? 'Added ✓' : 'Add NaOH'}
                 </button>
@@ -167,7 +167,7 @@ function AcidBaseExperiment({ onComplete, isCompleted }) {
             </div>
 
             <div className={`rounded-xl border p-3.5 transition ${step >= 2 ? 'border-emerald-200 bg-emerald-50/60' : 'border-slate-200 bg-white'}`}>
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-xs font-bold text-slate-900">Step 2: Add Phenolphthalein Indicator</p>
                   <p className="mt-0.5 text-xs text-slate-600">Add 3 drops to reveal the alkaline pH with a pink color.</p>
@@ -176,7 +176,7 @@ function AcidBaseExperiment({ onComplete, isCompleted }) {
                   type="button"
                   onClick={handleAddIndicator}
                   disabled={step < 1 || step >= 2}
-                  className="shrink-0 cursor-pointer rounded-lg bg-purple-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="min-h-[40px] w-full shrink-0 cursor-pointer rounded-lg bg-purple-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                 >
                   {step >= 2 ? 'Pink ✓' : 'Add Drops'}
                 </button>
@@ -184,7 +184,7 @@ function AcidBaseExperiment({ onComplete, isCompleted }) {
             </div>
 
             <div className={`rounded-xl border p-3.5 transition ${step >= 5 ? 'border-emerald-200 bg-emerald-50/60' : 'border-slate-200 bg-white'}`}>
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-xs font-bold text-slate-900">Step 3: Titrate with Hydrochloric Acid (HCl)</p>
                   <p className="mt-0.5 text-xs text-slate-600">
@@ -195,7 +195,7 @@ function AcidBaseExperiment({ onComplete, isCompleted }) {
                   type="button"
                   onClick={handleAddHCl}
                   disabled={step < 2 || hclDrops >= 4}
-                  className="shrink-0 cursor-pointer rounded-lg bg-indigo-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="min-h-[40px] w-full shrink-0 cursor-pointer rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                 >
                   + Add HCl ({hclDrops})
                 </button>
@@ -397,14 +397,14 @@ function IndicatorsExperiment({ onComplete, isCompleted }) {
               {testedRecords.map((rec) => (
                 <div
                   key={rec.key}
-                  className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-xs"
+                  className="flex flex-col gap-1 rounded-lg bg-slate-50 px-3 py-2 text-xs sm:flex-row sm:items-center sm:justify-between"
                 >
                   <span className="font-semibold text-slate-800">
                     {rec.sampleName} + <span className="text-indigo-700">{rec.indicatorName}</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-bold text-slate-700">
                     <span
-                      className="h-3 w-3 rounded-full border border-slate-300"
+                      className="h-3 w-3 shrink-0 rounded-full border border-slate-300"
                       style={{ backgroundColor: rec.color }}
                     />
                     {rec.label}
@@ -470,7 +470,7 @@ function SeparationExperiment({ onComplete, isCompleted }) {
 
         {/* STAGE 1: FILTRATION SVG */}
         {stage === 'filtration' && (
-          <svg viewBox="0 0 260 250" className="h-64 w-64" aria-label="Gravity Filtration Apparatus">
+          <svg viewBox="0 0 260 250" className="h-auto w-full max-w-[240px] sm:max-w-[260px]" aria-label="Gravity Filtration Apparatus">
             {/* Funnel + Filter Paper */}
             <polygon points="82,42 178,42 138,108 122,108" fill="#f8fafc" stroke="#64748b" strokeWidth="2.4" />
             <polygon points="90,46 170,46 136,102 124,102" fill="#fffbeb" stroke="#cbd5e1" strokeWidth="1.5" />
@@ -515,8 +515,8 @@ function SeparationExperiment({ onComplete, isCompleted }) {
 
         {/* STAGE 2: EVAPORATION SVG */}
         {stage === 'evaporation' && (
-          <div className="flex flex-col items-center">
-            <svg viewBox="0 0 220 135" className="h-36 w-56" aria-label="Evaporating Dish">
+          <div className="flex w-full flex-col items-center">
+            <svg viewBox="0 0 220 135" className="h-auto w-full max-w-[220px]" aria-label="Evaporating Dish">
               {running && (
                 <g stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" fill="none">
                   <path d="M88 55 Q80 38 92 22" className="animate-steam-1" />
@@ -548,7 +548,7 @@ function SeparationExperiment({ onComplete, isCompleted }) {
 
         {/* STAGE 3: DISTILLATION SVG */}
         {stage === 'distillation' && (
-          <svg viewBox="0 0 300 220" className="h-60 w-full max-w-xs" aria-label="Simple Distillation Apparatus">
+          <svg viewBox="0 0 300 220" className="h-auto w-full max-w-[300px]" aria-label="Simple Distillation Apparatus">
             {/* Distillation Flask */}
             <circle cx="72" cy="136" r="34" fill="#f8fafc" stroke="#64748b" strokeWidth="2.5" />
             <rect x="64" y="76" width="16" height="30" fill="#f8fafc" stroke="#64748b" strokeWidth="2.2" />
@@ -659,8 +659,8 @@ function OxygenPrepExperiment({ onComplete, isCompleted }) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Interactive Oxygen Generation & Collection Over Water SVG */}
-      <div className="flex flex-col items-center justify-between rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-50 to-violet-50/40 p-5 lg:col-span-7">
-        <svg viewBox="0 0 360 230" className="h-60 w-full max-w-md" aria-label="Oxygen preparation over water apparatus">
+      <div className="flex flex-col items-center justify-between rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-50 to-violet-50/40 p-4 sm:p-5 lg:col-span-7">
+        <svg viewBox="0 0 360 230" className="h-auto w-full max-w-md" aria-label="Oxygen preparation over water apparatus">
           {/* Conical Flask (Left) */}
           <path
             d="M68 62 L68 96 L36 176 Q32 192 48 194 L112 194 Q128 192 124 176 L92 96 L92 62 Z"
@@ -902,8 +902,8 @@ function StarchTestExperiment({ onComplete, isCompleted }) {
       </div>
 
       {/* White Ceramic 6-Well Spotting Tile */}
-      <div className="rounded-3xl border-2 border-slate-200 bg-gradient-to-br from-white to-slate-100 p-5 shadow-inner">
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+      <div className="rounded-3xl border-2 border-slate-200 bg-gradient-to-br from-white to-slate-100 p-3.5 shadow-inner sm:p-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
           {STARCH_SAMPLES.map((sample) => {
             const tested = testedIds.includes(sample.id)
             const wellColor = !tested
@@ -917,19 +917,19 @@ function StarchTestExperiment({ onComplete, isCompleted }) {
                 key={sample.id}
                 type="button"
                 onClick={() => handleTestSample(sample)}
-                className="group flex cursor-pointer flex-col items-center rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md"
+                className="group flex cursor-pointer flex-col items-center rounded-2xl border border-slate-200 bg-white p-3 text-center shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md sm:p-4"
               >
                 {/* Ceramic depression well */}
-                <div className="relative flex h-20 w-20 items-center justify-center rounded-full border-4 border-slate-200 bg-slate-50 shadow-inner">
+                <div className="relative flex h-16 w-16 items-center justify-center rounded-full border-4 border-slate-200 bg-slate-50 shadow-inner sm:h-20 sm:w-20">
                   <div
-                    className="h-14 w-14 rounded-full transition-all duration-700 ease-out"
+                    className="h-11 w-11 rounded-full transition-all duration-700 ease-out sm:h-14 sm:w-14"
                     style={{
                       backgroundColor: wellColor,
                       boxShadow: tested ? 'inset 0 2px 8px rgba(0,0,0,0.3)' : 'none',
                     }}
                   />
                   {!tested && (
-                    <span className="absolute -bottom-1 rounded-full bg-amber-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs group-hover:bg-indigo-600">
+                    <span className="absolute -bottom-1 rounded-full bg-amber-600 px-2 py-0.5 text-[9px] font-bold text-white shadow-xs group-hover:bg-indigo-600 sm:text-[10px]">
                       + I₂ Drops
                     </span>
                   )}
@@ -1006,8 +1006,11 @@ export function ExperimentsSection({ completedExperiments, onCompleteExperiment,
         </div>
       </div>
 
-      {/* 5 Experiment Selector Cards */}
-      <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      {/* 5 Experiment Selector Cards (Swipeable strip on mobile, 5-col grid on desktop) */}
+      <div className="mb-1 flex items-center justify-end lg:hidden">
+        <span className="text-[10px] font-semibold text-slate-400">Swipe experiments →</span>
+      </div>
+      <div className="no-scrollbar mb-5 flex snap-x gap-2.5 overflow-x-auto pb-2 lg:mb-6 lg:grid lg:grid-cols-5 lg:gap-3 lg:overflow-visible lg:pb-0">
         {GUIDED_EXPERIMENTS.map((exp) => {
           const active = exp.id === activeId
           const done = Boolean(completedExperiments[exp.id])
@@ -1016,7 +1019,7 @@ export function ExperimentsSection({ completedExperiments, onCompleteExperiment,
               key={exp.id}
               type="button"
               onClick={() => setActiveId(exp.id)}
-              className={`relative flex cursor-pointer flex-col justify-between rounded-2xl border p-3.5 text-left transition ${
+              className={`relative flex min-w-[185px] shrink-0 snap-start cursor-pointer flex-col justify-between rounded-2xl border p-3.5 text-left transition lg:min-w-0 ${
                 active
                   ? 'border-indigo-500 bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-md'
                   : 'border-slate-200 bg-white text-slate-800 hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-sm'
@@ -1054,7 +1057,7 @@ export function ExperimentsSection({ completedExperiments, onCompleteExperiment,
       {/* Active Experiment Workspace Card */}
       <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
         {/* Top Banner */}
-        <div className={`bg-gradient-to-r ${currentExperiment.accent} px-6 py-5 text-white`}>
+        <div className={`bg-gradient-to-r ${currentExperiment.accent} px-4 py-4 text-white sm:px-6 sm:py-5`}>
           <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -1070,19 +1073,19 @@ export function ExperimentsSection({ completedExperiments, onCompleteExperiment,
                   </span>
                 )}
               </div>
-              <h3 className="mt-2 text-xl font-extrabold sm:text-2xl">{currentExperiment.title}</h3>
+              <h3 className="mt-2 text-lg font-extrabold sm:text-2xl">{currentExperiment.title}</h3>
               <p className="mt-1 max-w-3xl text-xs text-blue-100 sm:text-sm">
                 {currentExperiment.objective}
               </p>
             </div>
-            <div className="rounded-xl bg-black/20 px-4 py-2.5 font-mono text-xs font-semibold text-white backdrop-blur-xs">
+            <div className="rounded-xl bg-black/20 px-3.5 py-2 font-mono text-[11px] font-semibold break-words text-white backdrop-blur-xs sm:px-4 sm:py-2.5 sm:text-xs">
               {currentExperiment.equation}
             </div>
           </div>
         </div>
 
         {/* Safety Callout */}
-        <div className="flex items-start gap-2.5 border-b border-amber-100 bg-amber-50/70 px-6 py-3 text-xs text-amber-900">
+        <div className="flex items-start gap-2.5 border-b border-amber-100 bg-amber-50/70 px-4 py-3 text-xs text-amber-900 sm:px-6">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
           <p>
             <strong>Safety Precaution:</strong> {currentExperiment.safety}
@@ -1090,7 +1093,7 @@ export function ExperimentsSection({ completedExperiments, onCompleteExperiment,
         </div>
 
         {/* Interactive Simulation Body */}
-        <div className="p-5 sm:p-6">
+        <div className="p-4 sm:p-6">
           {currentExperiment.id === 'acid-base-reactions' && (
             <AcidBaseExperiment onComplete={onCompleteExperiment} isCompleted={isCompleted} />
           )}

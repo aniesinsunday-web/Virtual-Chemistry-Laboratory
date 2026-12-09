@@ -137,11 +137,11 @@ export function LabVesselSVG({
   const showHeat = flameMode !== 'off'
 
   return (
-    <div className="relative flex flex-col items-center justify-end select-none">
+    <div className="relative flex max-w-full flex-col items-center justify-end select-none">
       {/* Main Glassware SVG */}
       <svg
         viewBox="0 0 200 220"
-        className={`w-48 h-52 sm:w-56 sm:h-60 drop-shadow-sm transition-transform duration-300 ${
+        className={`h-44 w-40 drop-shadow-sm transition-transform duration-300 sm:h-56 sm:w-52 ${
           isSwirling ? 'animate-swirl' : ''
         }`}
         role="img"
@@ -422,24 +422,24 @@ export function LabVesselSVG({
       </svg>
 
       {/* Tripod & Wire Gauze + Bunsen Burner underneath when heating is active */}
-      <div className="relative -mt-4 flex flex-col items-center">
+      <div className="relative -mt-3 flex flex-col items-center sm:-mt-4">
         {/* Wire gauze & tripod top */}
         <div
-          className={`h-2 w-40 rounded-full border transition-colors duration-500 ${
+          className={`h-2 w-32 rounded-full border transition-colors duration-500 sm:w-40 ${
             showHeat
               ? 'border-orange-400 bg-gradient-to-r from-slate-600 via-orange-400 to-slate-600 shadow-[0_0_16px_rgba(251,146,60,0.65)]'
               : 'border-slate-300 bg-slate-200'
           }`}
         />
-        <div className="relative flex w-44 justify-between px-4">
-          <div className="h-24 w-1.5 -rotate-6 rounded-full bg-slate-500" />
-          <div className="-mt-3">
-            <BunsenBurnerSVG flameMode={flameMode} className="h-28 w-24" />
+        <div className="relative flex w-36 justify-between px-3 sm:w-44 sm:px-4">
+          <div className="h-20 w-1.5 -rotate-6 rounded-full bg-slate-500 sm:h-24" />
+          <div className="-mt-2.5 sm:-mt-3">
+            <BunsenBurnerSVG flameMode={flameMode} className="h-24 w-20 sm:h-28 sm:w-24" />
           </div>
-          <div className="h-24 w-1.5 rotate-6 rounded-full bg-slate-500" />
+          <div className="h-20 w-1.5 rotate-6 rounded-full bg-slate-500 sm:h-24" />
         </div>
         {/* Heatproof lab mat */}
-        <div className="-mt-1 h-2.5 w-52 rounded-md bg-slate-300 shadow-inner" />
+        <div className="-mt-1 h-2.5 w-44 max-w-full rounded-md bg-slate-300 shadow-inner sm:w-52" />
       </div>
     </div>
   )

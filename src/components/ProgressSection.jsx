@@ -97,41 +97,41 @@ export function ProgressSection({
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
       {/* Profile & Mastery Banner */}
-      <div className="mb-6 flex flex-col justify-between gap-5 rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 p-6 text-white shadow-md md:flex-row md:items-center">
-        <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-xs">
-            <User className="h-7 w-7 text-white" />
+      <div className="mb-6 flex flex-col justify-between gap-4 rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 p-5 text-white shadow-md sm:gap-5 sm:p-6 md:flex-row md:items-center">
+        <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-xs sm:h-14 sm:w-14">
+            <User className="h-6 w-6 text-white sm:h-7 sm:w-7" />
           </div>
-          <div>
-            <p className="text-xs font-semibold tracking-wider text-blue-100 uppercase">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold tracking-wider text-blue-100 uppercase sm:text-xs">
               Student Progress Portfolio
             </p>
             {editingName ? (
-              <form onSubmit={handleSaveName} className="mt-1 flex items-center gap-2">
+              <form onSubmit={handleSaveName} className="mt-1 flex flex-wrap items-center gap-2">
                 <input
                   type="text"
                   value={nameInput}
                   onChange={(e) => setNameInput(e.target.value)}
-                  className="rounded-lg bg-white px-2.5 py-1 text-sm font-bold text-slate-900 focus:outline-none"
+                  className="w-44 max-w-full rounded-lg bg-white px-2.5 py-1.5 text-sm font-bold text-slate-900 focus:outline-none sm:w-52"
                   autoFocus
                 />
                 <button
                   type="submit"
-                  className="cursor-pointer rounded-lg bg-emerald-500 px-3 py-1 text-xs font-bold text-white"
+                  className="cursor-pointer rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-bold text-white"
                 >
                   Save
                 </button>
               </form>
             ) : (
-              <div className="flex items-center gap-2.5">
-                <h2 className="text-2xl font-extrabold">{progress.studentName}</h2>
+              <div className="mt-0.5 flex flex-wrap items-center gap-2">
+                <h2 className="truncate text-xl font-extrabold sm:text-2xl">{progress.studentName}</h2>
                 <button
                   type="button"
                   onClick={() => {
                     setNameInput(progress.studentName)
                     setEditingName(true)
                   }}
-                  className="cursor-pointer rounded-lg bg-white/15 px-2 py-0.5 text-[11px] font-semibold text-blue-100 hover:bg-white/25"
+                  className="cursor-pointer rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-blue-100 hover:bg-white/25"
                 >
                   Edit Name
                 </button>
@@ -141,7 +141,7 @@ export function ProgressSection({
         </div>
 
         {/* Mastery Meter */}
-        <div className="min-w-[220px] rounded-2xl bg-white/12 p-4 backdrop-blur-xs">
+        <div className="w-full rounded-2xl bg-white/12 p-4 backdrop-blur-xs md:w-auto md:min-w-[240px]">
           <div className="flex items-center justify-between text-xs font-bold">
             <span>Overall Lab Mastery</span>
             <span className="font-mono text-base">{masteryScore}%</span>
@@ -202,7 +202,7 @@ export function ProgressSection({
               return (
                 <div
                   key={exp.id}
-                  className={`flex items-center justify-between gap-3 rounded-xl border p-3.5 ${
+                  className={`flex flex-col gap-2.5 rounded-xl border p-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 ${
                     completedDate
                       ? 'border-emerald-200 bg-emerald-50/50'
                       : 'border-slate-200 bg-slate-50/50'
@@ -226,7 +226,7 @@ export function ProgressSection({
                   <button
                     type="button"
                     onClick={() => onLaunchExperiment(exp.id)}
-                    className="cursor-pointer rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-50"
+                    className="min-h-[38px] w-full cursor-pointer rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-50 sm:w-auto"
                   >
                     {completedDate ? 'Redo' : 'Start'}
                   </button>

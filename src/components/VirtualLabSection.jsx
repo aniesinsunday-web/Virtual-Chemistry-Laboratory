@@ -37,6 +37,7 @@ export function VirtualLabSection({ onDiscoverReaction, discoveredCount }) {
   const [vesselChemicals, setVesselChemicals] = useState([]) // array of chemical ids
   const [flameMode, setFlameMode] = useState('off') // 'off' | 'safety' | 'blue'
   const [categoryFilter, setCategoryFilter] = useState('All')
+  const [mobilePanel, setMobilePanel] = useState('chemicals') // 'chemicals' | 'equipment' | 'analysis'
   const [isSwirling, setIsSwirling] = useState(false)
   const [pouringColor, setPouringColor] = useState(null)
   const [safetyNotice, setSafetyNotice] = useState('')
@@ -187,17 +188,20 @@ export function VirtualLabSection({ onDiscoverReaction, discoveredCount }) {
       </div>
 
       {/* Quick-Load Demo Presets */}
-      <div className="mb-6 rounded-2xl border border-slate-200 bg-gradient-to-r from-blue-50/70 via-white to-purple-50/70 p-4">
-        <div className="mb-2.5 flex items-center gap-2 text-xs font-bold tracking-wider text-indigo-700 uppercase">
-          <Sparkles className="h-4 w-4" /> Quick-Start Demo Reactions (Click to Load)
+      <div className="mb-5 rounded-2xl border border-slate-200 bg-gradient-to-r from-blue-50/70 via-white to-purple-50/70 p-3.5 sm:mb-6 sm:p-4">
+        <div className="mb-2.5 flex items-center justify-between gap-2">
+          <span className="flex items-center gap-2 text-xs font-bold tracking-wider text-indigo-700 uppercase">
+            <Sparkles className="h-4 w-4 shrink-0" /> Quick-Start Demo Reactions
+          </span>
+          <span className="text-[10px] font-semibold text-slate-400 lg:hidden">Swipe →</span>
         </div>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="no-scrollbar flex snap-x gap-2.5 overflow-x-auto pb-1 lg:grid lg:grid-cols-5 lg:gap-2 lg:overflow-visible lg:pb-0">
           {SANDBOX_PRESETS.map((preset) => (
             <button
               key={preset.id}
               type="button"
               onClick={() => handleLoadPreset(preset)}
-              className="group cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md"
+              className="group min-w-[200px] shrink-0 snap-start cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md lg:min-w-0"
             >
               <p className="text-xs font-bold text-slate-800 group-hover:text-indigo-700">
                 {preset.title}
@@ -208,10 +212,14 @@ export function VirtualLabSection({ onDiscoverReaction, discoveredCount }) {
         </div>
       </div>
 
-      {/* Main 3-Column Lab Grid */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* LEFT COLUMN: Equipment + Bunsen Burner Controls */}
-        <div className="space-y-5 lg:col-span-3">
+      {/* Main Responsive Lab Grid (Bench first on mobile, 3-column on desktop) */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+        {/* LEFT COLUMN (Desktop) / TAB 2 (Mobile): Equipment + Bunsen Burner Controls */}
+        <div
+          className={`order-3 space-y-5 lg:order-1 lg:col-span-3 ${
+            mobilePanel === 'equipment' ? 'block' : 'hidden lg:block'
+          }`}
+        >
           {/* Equipment Selector */}
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
             <h3 className="text-sm font-bold text-slate-900">1. Select Lab Equipment</h3>
@@ -308,50 +316,50 @@ export function VirtualLabSection({ onDiscoverReaction, discoveredCount }) {
           </div>
         </div>
 
-        {/* CENTER COLUMN: Interactive Lab Bench & Live Sensors */}
-        <div className="space-y-5 lg:col-span-5">
-          <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-b from-slate-50 via-white to-blue-50/40 p-5 shadow-sm">
+        {/* CENTER COLUMN (Desktop) / TOP VIEWPORT (Mobile): Interactive Lab Bench & Live Sensors */}
+        <div className="order-1 space-y-4 lg:order-2 lg:col-span-5 lg:space-y-5">
+          <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-b from-slate-50 via-white to-blue-50/40 p-4 shadow-sm sm:p-5">
             {/* Digital Sensor Readout Bar */}
-            <div className="mb-4 grid grid-cols-3 gap-2.5">
-              <div className="rounded-xl border border-slate-200 bg-white/90 px-3 py-2">
-                <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+            <div className="mb-3.5 grid grid-cols-3 gap-2 sm:mb-4 sm:gap-2.5">
+              <div className="rounded-xl border border-slate-200 bg-white/90 px-2.5 py-2 sm:px-3">
+                <div className="flex items-center justify-between text-[10px] font-semibold text-slate-500 sm:text-[11px]">
                   <span>pH Meter</span>
                   <span className={`h-2.5 w-2.5 rounded-full ${getPhColor(evaluation.ph)}`} />
                 </div>
-                <p className="mt-0.5 font-mono text-lg font-bold text-slate-900">
+                <p className="mt-0.5 font-mono text-base font-bold text-slate-900 sm:text-lg">
                   {evaluation.ph.toFixed(1)}
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white/90 px-3 py-2">
-                <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-white/90 px-2.5 py-2 sm:px-3">
+                <div className="flex items-center gap-1 text-[10px] font-semibold text-slate-500 sm:text-[11px]">
                   <Thermometer className="h-3.5 w-3.5 text-rose-500" /> Temp
                 </div>
-                <p className="mt-0.5 font-mono text-lg font-bold text-slate-900">
+                <p className="mt-0.5 font-mono text-base font-bold text-slate-900 sm:text-lg">
                   {evaluation.temperature}°C
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-white/90 px-3 py-2">
-                <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-500">
+              <div className="rounded-xl border border-slate-200 bg-white/90 px-2.5 py-2 sm:px-3">
+                <div className="flex items-center gap-1 text-[10px] font-semibold text-slate-500 sm:text-[11px]">
                   <Droplets className="h-3.5 w-3.5 text-blue-500" /> Volume
                 </div>
-                <p className="mt-0.5 font-mono text-lg font-bold text-slate-900">{volumeMl} mL</p>
+                <p className="mt-0.5 font-mono text-base font-bold text-slate-900 sm:text-lg">{volumeMl} mL</p>
               </div>
             </div>
 
             {/* Safety Warning Banner */}
             {safetyNotice && (
-              <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 animate-fade-in">
+              <div className="mb-3.5 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 animate-fade-in">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                 <p>{safetyNotice}</p>
               </div>
             )}
 
             {/* Central Lab Bench Viewport */}
-            <div className="relative flex min-h-[340px] flex-col items-center justify-end rounded-2xl border border-dashed border-indigo-200/80 bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.06),_transparent_65%)] px-4 pt-6 pb-4">
+            <div className="relative flex min-h-[290px] flex-col items-center justify-end rounded-2xl border border-dashed border-indigo-200/80 bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.06),_transparent_65%)] px-3 pt-12 pb-3 sm:min-h-[340px] sm:px-4 sm:pt-8 sm:pb-4">
               {/* Reaction Status Pill */}
-              <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="absolute top-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-1.5 sm:top-3 sm:left-3 sm:right-3 sm:gap-2">
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold shadow-xs ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-xs sm:px-3 sm:text-xs ${
                     evaluation.isCompatibleReaction
                       ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white'
                       : 'border border-slate-200 bg-white text-slate-600'
@@ -359,17 +367,17 @@ export function VirtualLabSection({ onDiscoverReaction, discoveredCount }) {
                 >
                   {evaluation.isCompatibleReaction ? (
                     <>
-                      <CheckCircle2 className="h-3.5 w-3.5" /> Chemical Reaction Active!
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> Reaction Active!
                     </>
                   ) : (
                     <>
-                      <Info className="h-3.5 w-3.5" /> {evaluation.status === 'idle' ? 'Bench Ready' : 'Physical Mixture'}
+                      <Info className="h-3.5 w-3.5 shrink-0" /> {evaluation.status === 'idle' ? 'Bench Ready' : 'Physical Mixture'}
                     </>
                   )}
                 </span>
 
                 {evaluation.precipitate && (
-                  <span className="rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-sky-800">
+                  <span className="max-w-full truncate rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[10px] font-semibold text-sky-800 sm:text-[11px]">
                     Solid: {evaluation.precipitate.label}
                   </span>
                 )}
@@ -389,8 +397,15 @@ export function VirtualLabSection({ onDiscoverReaction, discoveredCount }) {
               />
             </div>
 
+            {/* Compact Live Equation Pill visible directly below bench on mobile */}
+            {vesselChemicals.length > 0 && (
+              <div className="mt-3 rounded-xl border border-blue-100 bg-gradient-to-r from-blue-50 to-purple-50 px-3 py-2 font-mono text-[11px] font-semibold break-words text-indigo-950 lg:hidden">
+                {evaluation.equation}
+              </div>
+            )}
+
             {/* Contents Tags & Vessel Controls */}
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="mt-3.5 flex flex-col gap-3 sm:mt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-1.5">
                 {chemicalSummary.length === 0 ? (
                   <span className="text-xs text-slate-400">Vessel contains: Empty</span>
@@ -411,12 +426,12 @@ export function VirtualLabSection({ onDiscoverReaction, discoveredCount }) {
                 )}
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
                 <button
                   type="button"
                   onClick={handleSwirl}
                   disabled={vesselChemicals.length === 0}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${isSwirling ? 'animate-spin' : ''}`} />
                   Swirl
@@ -424,17 +439,43 @@ export function VirtualLabSection({ onDiscoverReaction, discoveredCount }) {
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-100"
+                  className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-100"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
-                  Empty Vessel
+                  Empty
                 </button>
               </div>
             </div>
           </div>
 
+          {/* Mobile Workbench Tab Switcher (keeps vessel visible right above controls!) */}
+          <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-slate-200 bg-slate-100/90 p-1.5 lg:hidden">
+            {[
+              { id: 'chemicals', label: 'Chemicals' },
+              { id: 'equipment', label: 'Tools & Heat' },
+              { id: 'analysis', label: 'Analysis & Log' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setMobilePanel(tab.id)}
+                className={`min-h-[40px] cursor-pointer rounded-xl px-2 py-2 text-xs font-bold transition ${
+                  mobilePanel === tab.id
+                    ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
           {/* Scientific Explanation & Equation Card */}
-          <div className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-xs">
+          <div
+            className={`rounded-2xl border border-indigo-200 bg-white p-4 shadow-xs sm:p-5 ${
+              mobilePanel === 'analysis' ? 'block' : 'hidden lg:block'
+            }`}
+          >
             <div className="flex items-start justify-between gap-2">
               <div>
                 <p className="text-[11px] font-bold tracking-wider text-indigo-600 uppercase">
@@ -457,7 +498,7 @@ export function VirtualLabSection({ onDiscoverReaction, discoveredCount }) {
             </div>
 
             {/* Balanced Chemical Equation */}
-            <div className="mt-3 rounded-xl border border-blue-100 bg-gradient-to-r from-blue-50 to-purple-50 px-3.5 py-2.5 font-mono text-xs font-semibold text-indigo-950 sm:text-sm">
+            <div className="mt-3 rounded-xl border border-blue-100 bg-gradient-to-r from-blue-50 to-purple-50 px-3.5 py-2.5 font-mono text-xs font-semibold break-words text-indigo-950 sm:text-sm">
               {evaluation.equation}
             </div>
 
@@ -472,9 +513,13 @@ export function VirtualLabSection({ onDiscoverReaction, discoveredCount }) {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Virtual Chemical Reagent Shelf + Lab Notebook */}
-        <div className="space-y-5 lg:col-span-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+        {/* RIGHT COLUMN (Desktop) / TAB 1 & 3 (Mobile): Virtual Chemical Reagent Shelf + Lab Notebook */}
+        <div className="order-2 space-y-5 lg:order-3 lg:col-span-4">
+          <div
+            className={`rounded-2xl border border-slate-200 bg-white p-4 shadow-xs ${
+              mobilePanel === 'chemicals' ? 'block' : 'hidden lg:block'
+            }`}
+          >
             <h3 className="text-sm font-bold text-slate-900">3. Virtual Chemical Shelf</h3>
             <p className="mt-0.5 text-xs text-slate-500">
               Click any chemical bottle to pour it into your {activeEquipment.shortName.toLowerCase()}.
@@ -539,7 +584,11 @@ export function VirtualLabSection({ onDiscoverReaction, discoveredCount }) {
           </div>
 
           {/* Session Lab Notebook */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div
+            className={`rounded-2xl border border-slate-200 bg-white p-4 shadow-xs ${
+              mobilePanel === 'analysis' ? 'block' : 'hidden lg:block'
+            }`}
+          >
             <h3 className="text-sm font-bold text-slate-900">Lab Observation Log</h3>
             <div className="mt-2.5 max-h-44 space-y-2 overflow-y-auto pr-1">
               {logs.map((entry) => (

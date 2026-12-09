@@ -3,8 +3,8 @@ import { Atom } from 'lucide-react'
 
 export function Footer({ onNavigate }) {
   return (
-    <footer className="mt-12 border-t border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
+    <footer className="mt-10 border-t border-slate-200 bg-white pb-20 lg:mt-12 lg:pb-0">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-7 text-center sm:flex-row sm:px-6 sm:py-8 sm:text-left lg:px-8">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 text-white">
             <Atom className="h-4 w-4" />

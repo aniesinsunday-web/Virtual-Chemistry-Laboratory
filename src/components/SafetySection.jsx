@@ -87,10 +87,10 @@ export function SafetySection({ safetyCertified, onSetSafetyCertified }) {
       {/* Interactive GHS Hazard Symbols + Safety Pledge */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* GHS Hazard Explorer */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-7">
+        <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6 lg:col-span-7">
           <div className="flex items-center gap-2">
-            <AlertOctagon className="h-5 w-5 text-red-600" />
-            <h3 className="text-lg font-extrabold text-slate-900">
+            <AlertOctagon className="h-5 w-5 shrink-0 text-red-600" />
+            <h3 className="text-base font-extrabold text-slate-900 sm:text-lg">
               Interactive Chemical Hazard Symbols (GHS)
             </h3>
           </div>
@@ -98,7 +98,7 @@ export function SafetySection({ safetyCertified, onSetSafetyCertified }) {
             Click any warning diamond on a reagent bottle to inspect its meaning, common school examples, and required precaution.
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-3">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-5">
             {GHS_HAZARDS.map((hazard) => {
               const active = selectedHazard.id === hazard.id
               return (
@@ -106,17 +106,17 @@ export function SafetySection({ safetyCertified, onSetSafetyCertified }) {
                   key={hazard.id}
                   type="button"
                   onClick={() => setSelectedHazard(hazard)}
-                  className={`flex cursor-pointer flex-col items-center gap-2 rounded-2xl border p-3.5 transition ${
+                  className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border p-3.5 text-center transition ${
                     active
                       ? 'border-indigo-500 bg-indigo-50/70 ring-2 ring-indigo-200'
                       : 'border-slate-200 bg-white hover:border-indigo-300'
                   }`}
                 >
                   {/* Red GHS Diamond */}
-                  <div className="flex h-11 w-11 rotate-45 items-center justify-center rounded-md border-[3px] border-red-600 bg-white shadow-2xs">
-                    <span className="-rotate-45 text-lg">{hazard.symbol}</span>
+                  <div className="flex h-10 w-10 rotate-45 items-center justify-center rounded-md border-[3px] border-red-600 bg-white shadow-2xs sm:h-11 sm:w-11">
+                    <span className="-rotate-45 text-base sm:text-lg">{hazard.symbol}</span>
                   </div>
-                  <span className="mt-1 text-xs font-bold text-slate-800">{hazard.name}</span>
+                  <span className="mt-1 text-[11px] font-bold leading-tight text-slate-800 sm:text-xs">{hazard.name}</span>
                 </button>
               )
             })}
@@ -137,7 +137,7 @@ export function SafetySection({ safetyCertified, onSetSafetyCertified }) {
         </div>
 
         {/* Interactive Student Safety Readiness Pledge */}
-        <div className="flex flex-col justify-between rounded-3xl border border-indigo-200 bg-gradient-to-b from-blue-50/60 to-purple-50/60 p-6 shadow-xs lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-3xl border border-indigo-200 bg-gradient-to-b from-blue-50/60 to-purple-50/60 p-4 shadow-xs sm:p-6 lg:col-span-5">
           <div>
             <h3 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
               <ShieldCheck className="h-5 w-5 text-indigo-600" /> Student Safety Pledge

@@ -7,9 +7,12 @@
     --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
   }
 
-  html {
+  html,
+  body {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, h4 {
@@ -19,6 +22,15 @@
   code, pre, .font-mono {
     font-family: var(--font-mono);
   }
+}
+
+/* Hide scrollbars cleanly for horizontal swipe strips on mobile */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Laboratory Simulation Animations */

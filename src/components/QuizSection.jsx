@@ -136,8 +136,8 @@ export function QuizSection({ onRecordQuizAttempt, onNavigate }) {
       {!isFinished && currentQuestion && (
         <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
           {/* Progress Bar Header */}
-          <div className="border-b border-slate-100 bg-slate-50/70 px-6 py-4">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-600">
+          <div className="border-b border-slate-100 bg-slate-50/70 px-4 py-3.5 sm:px-6 sm:py-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600">
               <span>
                 Question {currentIndex + 1} of {questions.length}
               </span>
@@ -153,13 +153,13 @@ export function QuizSection({ onRecordQuizAttempt, onNavigate }) {
             </div>
           </div>
 
-          <div className="p-6">
+          <div className="p-4 sm:p-6">
             <h3 className="text-base font-extrabold leading-snug text-slate-900 sm:text-lg">
               {currentQuestion.question}
             </h3>
 
             {/* Options */}
-            <div className="mt-5 space-y-2.5">
+            <div className="mt-4 space-y-2.5 sm:mt-5">
               {currentQuestion.options.map((opt, idx) => {
                 const isSelected = selectedOption === idx
                 const isCorrectOpt = idx === currentQuestion.correctIndex
@@ -181,7 +181,7 @@ export function QuizSection({ onRecordQuizAttempt, onNavigate }) {
                     type="button"
                     onClick={() => handleSelectOption(idx)}
                     disabled={isAnswered}
-                    className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border p-4 text-left text-sm font-semibold transition disabled:cursor-default ${style}`}
+                    className={`flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border p-3.5 text-left text-xs font-semibold transition disabled:cursor-default sm:p-4 sm:text-sm ${style}`}
                   >
                     <div className="flex items-center gap-3">
                       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-current/20 bg-white/80 font-mono text-xs font-bold">
@@ -222,7 +222,7 @@ export function QuizSection({ onRecordQuizAttempt, onNavigate }) {
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:opacity-95"
+                    className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:opacity-95 sm:w-auto"
                   >
                     {currentIndex + 1 < questions.length ? 'Next Question' : 'View Final Score'}
                     <ArrowRight className="h-4 w-4" />
@@ -257,18 +257,18 @@ export function QuizSection({ onRecordQuizAttempt, onNavigate }) {
               {getRankFeedback(percentage).message}
             </p>
 
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
               <button
                 type="button"
                 onClick={() => resetQuiz(selectedTopic)}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs font-bold text-indigo-700 shadow-xs transition hover:bg-blue-50"
+                className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs font-bold text-indigo-700 shadow-xs transition hover:bg-blue-50 sm:w-auto"
               >
                 <RotateCcw className="h-4 w-4" /> Retake Quiz
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('progress')}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-white/20"
+                className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-white/20 sm:w-auto"
               >
                 View Progress Dashboard →
               </button>

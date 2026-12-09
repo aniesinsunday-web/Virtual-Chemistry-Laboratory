@@ -63,11 +63,11 @@ export function LearnSection({ studiedModules, onToggleStudied, onNavigate }) {
 
       {/* Tabs + Search Bar */}
       <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100/80 p-1">
+        <div className="grid w-full grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-100/80 p-1 sm:inline-flex sm:w-auto">
           {[
-            { id: 'concepts', label: 'Chemistry Concepts', icon: Sparkles },
-            { id: 'equipment', label: 'Lab Equipment', icon: FlaskConical },
-            { id: 'procedures', label: 'Lab Procedures', icon: ClipboardList },
+            { id: 'concepts', label: 'Chemistry Concepts', shortLabel: 'Concepts', icon: Sparkles },
+            { id: 'equipment', label: 'Lab Equipment', shortLabel: 'Equipment', icon: FlaskConical },
+            { id: 'procedures', label: 'Lab Procedures', shortLabel: 'Procedures', icon: ClipboardList },
           ].map((tab) => {
             const Icon = tab.icon
             const active = activeTab === tab.id
@@ -76,14 +76,15 @@ export function LearnSection({ studiedModules, onToggleStudied, onNavigate }) {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition ${
+                className={`inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[11px] font-bold transition sm:px-3.5 sm:text-xs ${
                   active
                     ? 'bg-white text-indigo-700 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <Icon className="h-3.5 w-3.5" />
-                {tab.label}
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span className="sm:hidden">{tab.shortLabel}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
               </button>
             )
           })}
@@ -129,7 +130,7 @@ export function LearnSection({ studiedModules, onToggleStudied, onNavigate }) {
                   <h3 className="mt-2.5 text-lg font-extrabold text-slate-900">{concept.title}</h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate-600">{concept.summary}</p>
 
-                  <div className="mt-3 rounded-xl border border-indigo-100 bg-gradient-to-r from-blue-50/80 to-purple-50/80 px-3 py-2 font-mono text-xs font-semibold text-indigo-950">
+                  <div className="mt-3 rounded-xl border border-indigo-100 bg-gradient-to-r from-blue-50/80 to-purple-50/80 px-3 py-2 font-mono text-[11px] font-semibold break-words text-indigo-950 sm:text-xs">
                     {concept.formulaHighlight}
                   </div>
 

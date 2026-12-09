@@ -111,31 +111,31 @@ export function HomeSection({ onNavigate, onLaunchExperiment, progress }) {
         <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-blue-200/35 blur-3xl" />
         <div className="pointer-events-none absolute top-12 -right-24 h-80 w-80 rounded-full bg-purple-200/35 blur-3xl" />
 
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-16">
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-8 sm:gap-10 sm:px-6 sm:py-12 lg:grid-cols-12 lg:px-8 lg:py-16">
           {/* Hero Copy */}
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white px-3.5 py-1.5 text-xs font-bold text-indigo-700 shadow-2xs">
-              <GraduationCap className="h-4 w-4 text-purple-600" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white px-3 py-1.5 text-[11px] font-bold text-indigo-700 shadow-2xs sm:px-3.5 sm:text-xs">
+              <GraduationCap className="h-4 w-4 shrink-0 text-purple-600" />
               Practical Chemistry Education for Secondary Schools
             </span>
 
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[52px] lg:leading-[1.1]">
+            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:mt-5 sm:text-5xl lg:text-[52px] lg:leading-[1.1]">
               Welcome to{' '}
               <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
                 ChemLab Virtual
               </span>
             </h1>
 
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:mt-4 sm:text-lg">
               <strong>Virtual Chemistry Laboratory</strong> empowers secondary school students to perform realistic, safe, and scientifically accurate chemistry experiments anytime—bridging the practical learning gap for schools without well-equipped physical laboratories.
             </p>
 
             {/* Primary CTA Buttons */}
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <button
                 type="button"
                 onClick={() => onNavigate('lab')}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-indigo-500/25 transition hover:-translate-y-0.5 hover:shadow-xl"
+                className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-indigo-500/25 transition hover:-translate-y-0.5 hover:shadow-xl sm:w-auto sm:px-7"
               >
                 <Beaker className="h-4 w-4" />
                 Enter Laboratory
@@ -145,7 +145,7 @@ export function HomeSection({ onNavigate, onLaunchExperiment, progress }) {
               <button
                 type="button"
                 onClick={() => onNavigate('experiments')}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-indigo-200 bg-white px-6 py-3.5 text-sm font-bold text-indigo-700 shadow-xs transition hover:border-indigo-300 hover:bg-indigo-50/60"
+                className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-indigo-200 bg-white px-6 py-3.5 text-sm font-bold text-indigo-700 shadow-xs transition hover:border-indigo-300 hover:bg-indigo-50/60 sm:w-auto"
               >
                 <FlaskConical className="h-4 w-4" />
                 Explore 5 Experiments
@@ -153,18 +153,18 @@ export function HomeSection({ onNavigate, onLaunchExperiment, progress }) {
             </div>
 
             {/* Trust / Impact Stats */}
-            <div className="mt-8 grid max-w-xl grid-cols-3 gap-4 border-t border-slate-200/80 pt-6">
+            <div className="mt-7 grid max-w-xl grid-cols-3 gap-3 border-t border-slate-200/80 pt-5 sm:mt-8 sm:gap-4 sm:pt-6">
               <div>
-                <p className="text-2xl font-extrabold text-blue-700">5</p>
-                <p className="text-xs font-medium text-slate-500">Guided Practicals</p>
+                <p className="text-xl font-extrabold text-blue-700 sm:text-2xl">5</p>
+                <p className="text-[11px] font-medium text-slate-500 sm:text-xs">Guided Practicals</p>
               </div>
               <div>
-                <p className="text-2xl font-extrabold text-indigo-700">12+</p>
-                <p className="text-xs font-medium text-slate-500">Virtual Reagents</p>
+                <p className="text-xl font-extrabold text-indigo-700 sm:text-2xl">12+</p>
+                <p className="text-[11px] font-medium text-slate-500 sm:text-xs">Virtual Reagents</p>
               </div>
               <div>
-                <p className="text-2xl font-extrabold text-purple-700">100%</p>
-                <p className="text-xs font-medium text-slate-500">Safe & Interactive</p>
+                <p className="text-xl font-extrabold text-purple-700 sm:text-2xl">100%</p>
+                <p className="text-[11px] font-medium text-slate-500 sm:text-xs">Safe & Interactive</p>
               </div>
             </div>
           </div>
@@ -206,7 +206,7 @@ export function HomeSection({ onNavigate, onLaunchExperiment, progress }) {
                     key={demo.id}
                     type="button"
                     onClick={() => setHeroDemoIndex(idx)}
-                    className={`cursor-pointer rounded-xl px-2 py-2 text-[11px] font-bold transition ${
+                    className={`min-h-[40px] cursor-pointer rounded-xl px-1.5 py-2 text-[10px] leading-tight font-bold transition sm:px-2 sm:text-[11px] ${
                       heroDemoIndex === idx
                         ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-xs'
                         : 'bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700'
