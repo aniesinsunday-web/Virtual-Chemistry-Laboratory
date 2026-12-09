@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Laboratory Simulation Animations */
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-72px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1) rotate(-1deg);
+  }
+  33% {
+    transform: scaleY(1.09) scaleX(0.94) rotate(1.5deg);
+  }
+  66% {
+    transform: scaleY(0.95) scaleX(1.05) rotate(-0.8deg);
+  }
+}
+
+@keyframes steamDrift {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-48px) translateX(8px) scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes dropFall {
+  0% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(48px) scale(0.7);
+    opacity: 0;
+  }
+}
+
+@keyframes liquidSwirl {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splintFlare {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(251, 146, 60, 0.8));
+  }
+  50% {
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.95));
+  }
+}
+
+.animate-bubble-1 {
+  animation: bubbleRise 1.6s ease-in infinite;
+}
+.animate-bubble-2 {
+  animation: bubbleRise 2.1s ease-in 0.4s infinite;
+}
+.animate-bubble-3 {
+  animation: bubbleRise 1.8s ease-in 0.85s infinite;
+}
+.animate-bubble-4 {
+  animation: bubbleRise 2.3s ease-in 1.2s infinite;
+}
+
+.animate-flame {
+  transform-origin: center bottom;
+  animation: flameFlicker 0.35s ease-in-out infinite;
+}
+
+.animate-steam-1 {
+  animation: steamDrift 2.2s ease-out infinite;
+}
+.animate-steam-2 {
+  animation: steamDrift 2.6s ease-out 0.7s infinite;
+}
+.animate-steam-3 {
+  animation: steamDrift 2.4s ease-out 1.4s infinite;
+}
+
+.animate-drop {
+  animation: dropFall 0.9s ease-in infinite;
+}
+
+.animate-swirl {
+  animation: liquidSwirl 0.5s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: floatGentle 4.5s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.35s ease-out both;
+}
+
+.animate-splint-flare {
+  transform-origin: center;
+  animation: splintFlare 0.55s ease-in-out infinite;
+}
